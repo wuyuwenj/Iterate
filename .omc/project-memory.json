@@ -1,0 +1,304 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1778964332745,
+  "projectRoot": "/Users/jamesww/Desktop/code/lobster-terminal",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "next",
+        "version": "16.2.6",
+        "category": "fullstack"
+      },
+      {
+        "name": "react",
+        "version": "19.2.4",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.2.4",
+        "category": "frontend"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": null,
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "lint": "eslint"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": "type-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "public",
+      "src"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 5,
+      "lastAccessed": 1778964332733,
+      "keyFiles": [
+        "file.svg",
+        "globe.svg",
+        "next.svg",
+        "vercel.svg",
+        "window.svg"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1778964332734,
+      "keyFiles": []
+    },
+    "src/app": {
+      "path": "src/app",
+      "purpose": "Application code",
+      "fileCount": 4,
+      "lastAccessed": 1778964332735,
+      "keyFiles": [
+        "favicon.ico",
+        "globals.css",
+        "layout.tsx"
+      ]
+    },
+    "src/components": {
+      "path": "src/components",
+      "purpose": "UI components",
+      "fileCount": 0,
+      "lastAccessed": 1778964332736,
+      "keyFiles": []
+    },
+    "src/data": {
+      "path": "src/data",
+      "purpose": "Data files",
+      "fileCount": 4,
+      "lastAccessed": 1778964332736,
+      "keyFiles": [
+        "achievements.ts",
+        "clawster-prompts.ts",
+        "projects.ts"
+      ]
+    },
+    "src/lib": {
+      "path": "src/lib",
+      "purpose": "Library code",
+      "fileCount": 2,
+      "lastAccessed": 1778964332736,
+      "keyFiles": [
+        "openai.ts",
+        "theme.ts"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "src/app/globals.css",
+      "accessCount": 7,
+      "lastAccessed": 1778970703592,
+      "type": "file"
+    },
+    {
+      "path": "src/data/projects.ts",
+      "accessCount": 5,
+      "lastAccessed": 1778965752670,
+      "type": "file"
+    },
+    {
+      "path": "src/components/sections/Hero.tsx",
+      "accessCount": 4,
+      "lastAccessed": 1778970725715,
+      "type": "file"
+    },
+    {
+      "path": "DESIGN.md",
+      "accessCount": 3,
+      "lastAccessed": 1778967036031,
+      "type": "file"
+    },
+    {
+      "path": "src/components/layout/AppShell.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1778970744772,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/ScanlineOverlay.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1778969429555,
+      "type": "file"
+    },
+    {
+      "path": "src/components/sections/ProjectList.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1778969445273,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/Navbar.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1778969452505,
+      "type": "file"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1778970596081,
+      "type": "file"
+    },
+    {
+      "path": "src/components/sections/ImpactDashboard.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1778970607369,
+      "type": "file"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1778970607716,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/TerminalCard.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1778970740468,
+      "type": "file"
+    },
+    {
+      "path": "src/app/about/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965739979,
+      "type": "file"
+    },
+    {
+      "path": "src/app/projects/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965740462,
+      "type": "file"
+    },
+    {
+      "path": "src/app/projects/[slug]/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965740961,
+      "type": "file"
+    },
+    {
+      "path": "src/app/hackathons/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965741481,
+      "type": "file"
+    },
+    {
+      "path": "src/app/contact/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965741989,
+      "type": "file"
+    },
+    {
+      "path": "src/components/sections/ProjectDetail.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965743867,
+      "type": "file"
+    },
+    {
+      "path": "src/components/sections/HackathonTimeline.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965744241,
+      "type": "file"
+    },
+    {
+      "path": "src/components/sections/ContactForm.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965744719,
+      "type": "file"
+    },
+    {
+      "path": "src/components/sections/ResumeView.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965745240,
+      "type": "file"
+    },
+    {
+      "path": "src/components/sections/EsportsSection.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965745677,
+      "type": "file"
+    },
+    {
+      "path": "src/components/layout/Footer.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778965747106,
+      "type": "file"
+    },
+    {
+      "path": "src/data/achievements.ts",
+      "accessCount": 1,
+      "lastAccessed": 1778965751838,
+      "type": "file"
+    },
+    {
+      "path": "src/data/resume.ts",
+      "accessCount": 1,
+      "lastAccessed": 1778965752315,
+      "type": "file"
+    },
+    {
+      "path": "docs/pages.md",
+      "accessCount": 1,
+      "lastAccessed": 1778967909417,
+      "type": "file"
+    },
+    {
+      "path": "docs/components.md",
+      "accessCount": 1,
+      "lastAccessed": 1778967965832,
+      "type": "file"
+    },
+    {
+      "path": "docs/data.md",
+      "accessCount": 1,
+      "lastAccessed": 1778968016530,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

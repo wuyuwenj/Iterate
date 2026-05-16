@@ -1,0 +1,412 @@
+/* Clawster Pet Styles - Ported from the real Clawster project */
+
+.lobster-container {
+  --salmon: #ff8c69;
+  --dark-red: #8b3a3a;
+  --teal: #008080;
+  --teal-dark: #004d4d;
+  --ink: #1a1a1a;
+
+  position: relative;
+  transition: opacity 0.35s ease;
+  cursor: grab;
+  user-select: none;
+}
+
+.lobster-container:active {
+  cursor: grabbing;
+}
+
+.lobster-container svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Base element styles */
+.lobster-container .body-group {
+  transform-origin: 64px 100px;
+  transition: all 0.3s;
+}
+
+.lobster-container .left-claw,
+.lobster-container .right-claw {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lobster-container .left-claw {
+  transform-origin: 30px 70px;
+}
+
+.lobster-container .right-claw {
+  transform-origin: 98px 70px;
+}
+
+.lobster-container .eye-open {
+  transform-origin: 50% 50%;
+  animation: clawster-blink 5s infinite;
+}
+
+.lobster-container .eye-closed { opacity: 0; }
+.lobster-container .eye-squint { opacity: 0; }
+.lobster-container .mouth-happy { opacity: 0; }
+.lobster-container .mouth-frown { opacity: 0; }
+.lobster-container .mouth-o { opacity: 0; }
+.lobster-container .fx-zzz { opacity: 0; transition: opacity 0.3s; }
+.lobster-container .fx-steam { opacity: 0; transition: opacity 0.3s; }
+.lobster-container .fx-alert { opacity: 0; transition: opacity 0.3s; }
+
+.lobster-container .pupils {
+  animation: clawster-dart 6s infinite;
+}
+
+/* Cursor tracking - disable dart animation */
+.lobster-container.tracking-cursor .pupils {
+  animation: none;
+}
+
+/* ===== IDLE STATE ===== */
+.lobster-container.state-idle .body-group {
+  animation: clawster-breathe 3s ease-in-out infinite;
+}
+
+.lobster-container.state-idle .left-claw {
+  animation: clawster-bob-left 3s ease-in-out infinite;
+}
+
+.lobster-container.state-idle .right-claw {
+  animation: clawster-bob-right 3s ease-in-out infinite 0.5s;
+}
+
+/* ===== HAPPY STATE ===== */
+.lobster-container.state-happy {
+  animation: clawster-bounce 0.8s ease-in-out infinite;
+}
+
+.lobster-container.state-happy .left-claw {
+  transform: translateY(-15px) rotate(-30deg);
+}
+
+.lobster-container.state-happy .right-claw {
+  transform: translateY(-15px) rotate(30deg);
+}
+
+.lobster-container.state-happy .mouth-neutral { opacity: 0; }
+.lobster-container.state-happy .mouth-happy { opacity: 1; }
+.lobster-container.state-happy .pupils { transform: scale(1.2); }
+
+/* ===== SLEEP STATE ===== */
+.lobster-container.state-sleep .body-group {
+  animation: clawster-breathe 5s ease-in-out infinite;
+}
+
+.lobster-container.state-sleep .left-claw {
+  transform: translateY(10px) rotate(10deg);
+}
+
+.lobster-container.state-sleep .right-claw {
+  transform: translateY(10px) rotate(-10deg);
+}
+
+.lobster-container.state-sleep .eye-open { opacity: 0; animation: none; }
+.lobster-container.state-sleep .eye-closed { opacity: 1; }
+.lobster-container.state-sleep .pupils { opacity: 0; }
+.lobster-container.state-sleep .fx-zzz {
+  opacity: 1;
+  animation: clawster-float-up 2s linear infinite;
+}
+
+/* ===== SNARKY/SIDE-EYE STATE ===== */
+.lobster-container.state-snarky .pupils {
+  transform: translateX(-5px);
+  animation: none;
+}
+
+.lobster-container.state-snarky .mouth-neutral { opacity: 0; }
+.lobster-container.state-snarky .mouth-frown { opacity: 1; }
+
+.lobster-container.state-snarky .body-group {
+  animation: clawster-breathe 3s ease-in-out infinite;
+}
+
+/* ===== STARTLE STATE ===== */
+.lobster-container.state-startle .body-group {
+  animation: clawster-jump 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.lobster-container.state-startle .left-claw {
+  transform: translateY(-20px) rotate(-45deg);
+}
+
+.lobster-container.state-startle .right-claw {
+  transform: translateY(-20px) rotate(45deg);
+}
+
+.lobster-container.state-startle .mouth-neutral { opacity: 0; }
+.lobster-container.state-startle .mouth-o { opacity: 1; }
+.lobster-container.state-startle .fx-alert {
+  opacity: 1;
+  animation: clawster-pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ===== PROUD STATE ===== */
+.lobster-container.state-proud .body-group {
+  transform: scaleY(1.1) scaleX(1.05);
+}
+
+.lobster-container.state-proud .left-claw {
+  transform: translate(-10px, 10px) rotate(-30deg);
+}
+
+.lobster-container.state-proud .right-claw {
+  transform: translate(10px, 10px) rotate(30deg);
+}
+
+/* ===== HUFF STATE ===== */
+.lobster-container.state-huff .body-group {
+  transform: scale(0.95);
+  animation: clawster-huff 1s infinite;
+}
+
+.lobster-container.state-huff .eye-open { opacity: 0; animation: none; }
+.lobster-container.state-huff .eye-squint { opacity: 1; }
+.lobster-container.state-huff .fx-steam {
+  opacity: 1;
+  animation: clawster-steam-rise 0.8s infinite;
+}
+
+/* ===== SPIN STATE ===== */
+.lobster-container.state-spin .body-group {
+  animation: clawster-spin360 0.8s ease-in-out;
+}
+
+.lobster-container.state-spin .left-claw {
+  transform: translateY(-30px);
+}
+
+.lobster-container.state-spin .right-claw {
+  transform: translateY(-30px);
+}
+
+/* ===== WALKING STATE ===== */
+.lobster-container.state-walking .body-group {
+  animation: clawster-waddle 0.25s ease-in-out infinite;
+}
+
+.lobster-container.state-walking .left-claw {
+  animation: clawster-walk-claw-left 0.25s ease-in-out infinite;
+}
+
+.lobster-container.state-walking .right-claw {
+  animation: clawster-walk-claw-right 0.25s ease-in-out infinite;
+}
+
+.lobster-container.state-walking .pupils {
+  animation: none;
+  transform: translateX(2px);
+}
+
+/* ===== SNIP STATE (curious) ===== */
+.lobster-container.state-snip .right-claw {
+  animation: clawster-snip 0.3s ease-in-out infinite;
+}
+
+.lobster-container.state-snip .body-group {
+  animation: none;
+}
+
+/* ===== IDLE BEHAVIORS ===== */
+
+/* Blink */
+.lobster-container.idle-blink .eye-open {
+  animation: clawster-quick-blink 0.4s ease-in-out;
+}
+
+/* Look around */
+.lobster-container.idle-look_around .pupils {
+  animation: clawster-look-around 2s ease-in-out;
+}
+
+/* Snip claws */
+.lobster-container.idle-snip_claws .right-claw {
+  animation: clawster-snip-snip 1.5s ease-in-out;
+}
+
+/* Yawn */
+.lobster-container.idle-yawn .mouth-neutral { opacity: 0; }
+.lobster-container.idle-yawn .mouth-o {
+  opacity: 1;
+  animation: clawster-yawn-mouth 2.5s ease-in-out;
+}
+.lobster-container.idle-yawn .eye-open {
+  animation: clawster-squint-yawn 2.5s ease-in-out;
+}
+
+/* Stretch */
+.lobster-container.idle-stretch .body-group {
+  animation: clawster-stretch-body 2s ease-in-out;
+}
+.lobster-container.idle-stretch .left-claw {
+  animation: clawster-stretch-left 2s ease-in-out;
+}
+.lobster-container.idle-stretch .right-claw {
+  animation: clawster-stretch-right 2s ease-in-out;
+}
+
+/* Wiggle */
+.lobster-container.idle-wiggle .body-group {
+  animation: clawster-wiggle-body 1.2s ease-in-out;
+}
+
+/* ===== KEYFRAMES ===== */
+@keyframes clawster-breathe {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(0.92) scaleX(1.03); }
+}
+
+@keyframes clawster-bob-left {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-8deg); }
+}
+
+@keyframes clawster-bob-right {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(8deg); }
+}
+
+@keyframes clawster-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+@keyframes clawster-dart {
+  0%, 20%, 100% { transform: translateX(0); }
+  10%, 15% { transform: translateX(-3px); }
+  80%, 85% { transform: translateX(3px); }
+}
+
+@keyframes clawster-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes clawster-float-up {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translate(15px, -30px) scale(1.2); opacity: 0; }
+}
+
+@keyframes clawster-jump {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-25px) scaleY(1.1); }
+}
+
+@keyframes clawster-huff {
+  0%, 100% { transform: scale(0.95); }
+  50% { transform: scale(0.98); }
+}
+
+@keyframes clawster-steam-rise {
+  0% { transform: translateY(5px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-15px); opacity: 0; }
+}
+
+@keyframes clawster-pop-in {
+  0% { transform: scale(0) translateY(10px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes clawster-spin360 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes clawster-waddle {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-3px); }
+}
+
+@keyframes clawster-walk-claw-left {
+  0%, 100% { transform: rotate(-15deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-8px); }
+}
+
+@keyframes clawster-walk-claw-right {
+  0%, 100% { transform: rotate(10deg) translateY(-8px); }
+  50% { transform: rotate(-15deg) translateY(0); }
+}
+
+@keyframes clawster-snip {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(-25deg) scale(1.1); }
+}
+
+@keyframes clawster-quick-blink {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.1); }
+}
+
+@keyframes clawster-look-around {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes clawster-snip-snip {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-25deg) scale(1.1); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-25deg) scale(1.1); }
+}
+
+@keyframes clawster-yawn-mouth {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+}
+
+@keyframes clawster-squint-yawn {
+  0%, 100% { transform: scaleY(1); }
+  30%, 70% { transform: scaleY(0.5); }
+}
+
+@keyframes clawster-stretch-body {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(1.15) scaleX(0.9); }
+}
+
+@keyframes clawster-stretch-left {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(-40deg); }
+}
+
+@keyframes clawster-stretch-right {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(40deg); }
+}
+
+@keyframes clawster-wiggle-body {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+/* ===== TOOLTIP ===== */
+.clawster-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(10, 10, 10, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 10px;
+  font-family: ui-monospace, monospace;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 200;
+  margin-bottom: 6px;
+}
